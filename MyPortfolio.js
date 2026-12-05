@@ -1,214 +1,279 @@
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
+/* ==========================================================
+   Portfolio · Tcheumani Sinak Justo
+   ========================================================== */
+(function () {
+    'use strict';
 
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop = 150;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
+    const doc = document.documentElement;
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-        if(top >= offset && top < offset + height){
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
-        };
-    });
-
-    let header = document.querySelector('header');
-    header.classList.toggle('sticky', window.scrollY > 100);
-};
-
-// PDF Download Functionality
-function downloadPortfolioAsPDF() {
-    // Try advanced PDF generation first, fallback to print
-    if (typeof html2pdf !== 'undefined') {
-        downloadPortfolioAsPDFAdvanced();
-    } else {
-        downloadPortfolioAsPDFBasic();
-    }
-}
-
-// Basic PDF download using browser print
-function downloadPortfolioAsPDFBasic() {
-    // Hide elements that shouldn't appear in PDF
-    const elementsToHide = document.querySelectorAll('.pdf-hide');
-    elementsToHide.forEach(el => el.style.display = 'none');
-
-    // Add PDF-specific styling
-    document.body.classList.add('pdf-mode');
-
-    // Show user instruction
-    alert('Please select "Save as PDF" in the print dialog and set margins to "Minimum" for best results.');
-
-    // Trigger browser print dialog
-    window.print();
-
-    // Restore original styling after print dialog
-    setTimeout(() => {
-        elementsToHide.forEach(el => el.style.display = '');
-        document.body.classList.remove('pdf-mode');
-    }, 1000);
-}
-
-// Advanced PDF download using html2pdf library
-function downloadPortfolioAsPDFAdvanced() {
-    // Show loading message
-    const loadingMsg = document.createElement('div');
-    loadingMsg.innerHTML = `
-        <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-                    background: var(--bg-color); color: var(--main-color); padding: 2rem;
-                    border-radius: 1rem; border: 2px solid var(--main-color); z-index: 9999;
-                    font-size: 1.6rem; text-align: center;">
-            <i class="bx bx-loader-alt" style="animation: spin 1s linear infinite; font-size: 2rem; display: block; margin-bottom: 1rem;"></i>
-            Generating PDF... Please wait
-        </div>
-    `;
-    document.body.appendChild(loadingMsg);
-
-    // Hide elements that shouldn't appear in PDF
-    const elementsToHide = document.querySelectorAll('.pdf-hide');
-    elementsToHide.forEach(el => el.style.display = 'none');
-
-    document.body.classList.add('pdf-mode');
-
-    const element = document.body;
-    const opt = {
-        margin: [0.5, 0.5, 0.5, 0.5],
-        filename: 'Sinak_Justo_Portfolio.pdf',
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: {
-            scale: 1.5,
-            useCORS: true,
-            letterRendering: true,
-            allowTaint: false,
-            backgroundColor: '#ffffff'
-        },
-        jsPDF: {
-            unit: 'in',
-            format: 'a4',
-            orientation: 'portrait',
-            compress: true
-        },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    // Safe localStorage wrapper (can throw in private mode / file://)
+    const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
     };
 
-    html2pdf().set(opt).from(element).save().then(() => {
-        // Restore original styling
-        elementsToHide.forEach(el => el.style.display = '');
-        document.body.classList.remove('pdf-mode');
-        document.body.removeChild(loadingMsg);
-    }).catch((error) => {
-        console.error('PDF generation failed:', error);
-        // Fallback to basic print
-        document.body.removeChild(loadingMsg);
-        elementsToHide.forEach(el => el.style.display = '');
-        document.body.classList.remove('pdf-mode');
-        downloadPortfolioAsPDFBasic();
-    });
-}
+    /* ---------------------------------------------------------
+       Translations
+       --------------------------------------------------------- */
+    const roles = {
+        en: ['Full-Stack Developer', 'Laravel Specialist', 'Mobile Developer', 'Healthcare Software Builder', 'Blockchain Enthusiast'],
+        fr: ['Développeur Full-Stack', 'Spécialiste Laravel', 'Développeur Mobile', 'Concepteur de logiciels de santé', 'Passionné de Blockchain']
+    };
+    const toastText = {
+        en: { missing: 'Please fill in the required fields.', badEmail: 'Please enter a valid email address.', opening: 'Opening your email app…' },
+        fr: { missing: 'Veuillez remplir les champs obligatoires.', badEmail: 'Veuillez saisir une adresse e-mail valide.', opening: 'Ouverture de votre application de messagerie…' }
+    };
+    let currentLang = 'en';
 
-// Add CSS animation for loading spinner
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-`;
-document.head.appendChild(style);
+    function setLanguage(lang) {
+        currentLang = lang === 'fr' ? 'fr' : 'en';
+        doc.setAttribute('lang', currentLang);
 
-// Language Toggle Functionality
-let currentLanguage = 'en';
-
-function initializeLanguageToggle() {
-    const langButtons = document.querySelectorAll('.lang-btn');
-
-    langButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const selectedLang = btn.getAttribute('data-lang');
-            if (selectedLang !== currentLanguage) {
-                switchLanguage(selectedLang);
-                updateActiveLanguageButton(selectedLang);
-            }
+        $$('[data-en][data-fr]').forEach(el => {
+            const value = el.getAttribute('data-' + currentLang);
+            if (value !== null) el.innerHTML = value;
         });
-    });
-}
+        $$('[data-en-ph][data-fr-ph]').forEach(el => {
+            el.placeholder = el.getAttribute('data-' + currentLang + '-ph');
+        });
+        $$('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        });
 
-function switchLanguage(lang) {
-    currentLanguage = lang;
+        document.title = currentLang === 'fr'
+            ? 'Tcheumani Sinak Justo | Développeur Full-Stack'
+            : 'Tcheumani Sinak Justo | Full-Stack Developer';
 
-    // Get all elements with translation data
-    const translatableElements = document.querySelectorAll('[data-en][data-fr]');
-
-    translatableElements.forEach(element => {
-        const translation = element.getAttribute(`data-${lang}`);
-        if (translation) {
-            // Handle different element types
-            if (element.tagName === 'INPUT' && element.type === 'submit') {
-                element.value = translation;
-            } else if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                element.placeholder = translation;
-            } else {
-                // For regular text content, preserve HTML structure
-                if (element.innerHTML.includes('<span>')) {
-                    // Handle headings with spans
-                    const spanContent = element.querySelector('span');
-                    if (spanContent) {
-                        const spanText = spanContent.textContent;
-                        element.innerHTML = translation.replace(spanText, `<span>${spanText}</span>`);
-                    } else {
-                        element.innerHTML = translation;
-                    }
-                } else {
-                    element.textContent = translation;
-                }
-            }
-        }
-    });
-
-    // Update download button text
-    updateDownloadButtonText(lang);
-
-    // Store language preference
-    localStorage.setItem('preferredLanguage', lang);
-}
-
-function updateActiveLanguageButton(lang) {
-    const langButtons = document.querySelectorAll('.lang-btn');
-    langButtons.forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('data-lang') === lang) {
-            btn.classList.add('active');
-        }
-    });
-}
-
-function updateDownloadButtonText(lang) {
-    const downloadButtons = document.querySelectorAll('.pdf-download-btn span, .pdf-download-main-btn span');
-    const downloadText = lang === 'fr' ? 'Télécharger PDF' : 'Download PDF';
-    const completeDownloadText = lang === 'fr' ? 'Télécharger le Portfolio Complet en PDF' : 'Download Complete Portfolio as PDF';
-
-    downloadButtons.forEach(btn => {
-        if (btn.textContent.includes('Complete') || btn.textContent.includes('Complet')) {
-            btn.textContent = completeDownloadText;
-        } else {
-            btn.textContent = downloadText;
-        }
-    });
-}
-
-function loadSavedLanguage() {
-    const savedLang = localStorage.getItem('preferredLanguage');
-    if (savedLang && savedLang !== 'en') {
-        switchLanguage(savedLang);
-        updateActiveLanguageButton(savedLang);
+        store.set('preferredLanguage', currentLang);
+        restartTyped();
     }
-}
 
-// Initialize language toggle when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    initializeLanguageToggle();
-    loadSavedLanguage();
-});
+    function initLanguage() {
+        $$('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.dataset.lang !== currentLang) setLanguage(btn.dataset.lang);
+            });
+        });
+        const saved = store.get('preferredLanguage');
+        const browser = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+        setLanguage(saved || browser);
+    }
+
+    /* ---------------------------------------------------------
+       Theme (light / dark)
+       --------------------------------------------------------- */
+    function applyTheme(theme) {
+        doc.setAttribute('data-theme', theme);
+        const icon = $('#themeToggle i');
+        if (icon) icon.className = theme === 'dark' ? 'bx bx-sun' : 'bx bx-moon';
+        const meta = $('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#07142e' : '#0a2a66');
+    }
+
+    function initTheme() {
+        const saved = store.get('theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+        $('#themeToggle').addEventListener('click', () => {
+            const next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            store.set('theme', next);
+        });
+    }
+
+    /* ---------------------------------------------------------
+       Typed role effect
+       --------------------------------------------------------- */
+    const typedEl = $('#typed');
+    let typedTimer = null;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function restartTyped() {
+        if (!typedEl) return;
+        clearTimeout(typedTimer);
+        const list = roles[currentLang];
+        if (reduceMotion) { typedEl.textContent = list[0]; return; }
+
+        let roleIndex = 0, charIndex = 0, deleting = false;
+        typedEl.textContent = '';
+
+        (function tick() {
+            const word = list[roleIndex];
+            charIndex += deleting ? -1 : 1;
+            typedEl.textContent = word.slice(0, charIndex);
+
+            let delay = deleting ? 35 : 70;
+            if (!deleting && charIndex === word.length) { deleting = true; delay = 1600; }
+            else if (deleting && charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % list.length; delay = 350; }
+            typedTimer = setTimeout(tick, delay);
+        })();
+    }
+
+    /* ---------------------------------------------------------
+       Header: sticky, scroll progress, active link, mobile menu
+       --------------------------------------------------------- */
+    function initHeader() {
+        const header = $('#header');
+        const progress = $('#scrollProgress');
+        const navbar = $('#navbar');
+        const menuBtn = $('#menuBtn');
+
+        function onScroll() {
+            const y = window.scrollY;
+            header.classList.toggle('sticky', y > 60 || navbar.classList.contains('open'));
+            const max = doc.scrollHeight - window.innerHeight;
+            progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        function closeMenu() {
+            navbar.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            $('i', menuBtn).className = 'bx bx-menu';
+            onScroll();
+        }
+        menuBtn.addEventListener('click', () => {
+            const open = navbar.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+            $('i', menuBtn).className = open ? 'bx bx-x' : 'bx bx-menu';
+            if (open) header.classList.add('sticky'); else onScroll();
+        });
+        $$('a', navbar).forEach(a => a.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+        // Scroll-spy
+        const links = $$('a', navbar);
+        const sections = $$('main section[id]');
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.id;
+                links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(s => spy.observe(s));
+    }
+
+    /* ---------------------------------------------------------
+       Reveal on scroll + animated counters
+       --------------------------------------------------------- */
+    function animateCounter(el) {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const suffix = el.dataset.suffix || '';
+        if (reduceMotion) { el.textContent = target.toLocaleString('fr-FR') + suffix; return; }
+        const duration = 1600;
+        const start = performance.now();
+        (function frame(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString('fr-FR') + (p === 1 ? suffix : '');
+            if (p < 1) requestAnimationFrame(frame);
+        })(start);
+    }
+
+    function initReveal() {
+        const io = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('visible');
+                if (el.classList.contains('stat')) animateCounter($('.counter', el));
+                obs.unobserve(el);
+            });
+        }, { threshold: 0.12 });
+
+        $$('.reveal').forEach((el, i) => {
+            // light stagger for siblings inside grids
+            const siblings = el.parentElement ? $$(':scope > .reveal', el.parentElement) : [];
+            const idx = siblings.indexOf(el);
+            if (idx > 0 && siblings.length > 2) el.style.transitionDelay = Math.min(idx * 80, 400) + 'ms';
+            io.observe(el);
+        });
+    }
+
+    /* ---------------------------------------------------------
+       Project filters
+       --------------------------------------------------------- */
+    function initFilters() {
+        const buttons = $$('.filter-btn');
+        const cards = $$('#projectGrid .project-card');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.toggle('active', b === btn));
+                const filter = btn.dataset.filter;
+                cards.forEach(card => {
+                    const cats = (card.dataset.cat || '').split(' ');
+                    const show = filter === 'all' || cats.includes(filter);
+                    card.classList.toggle('hide', !show);
+                    if (show) card.classList.add('visible');
+                });
+            });
+        });
+    }
+
+    /* ---------------------------------------------------------
+       Contact form (opens the visitor's email app)
+       --------------------------------------------------------- */
+    function initForm() {
+        const form = $('#contactForm');
+        const status = $('#formStatus');
+        if (!form) return;
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const t = toastText[currentLang];
+            const data = new FormData(form);
+            const name = (data.get('name') || '').trim();
+            const email = (data.get('email') || '').trim();
+            const phone = (data.get('phone') || '').trim();
+            const subject = (data.get('subject') || '').trim();
+            const message = (data.get('message') || '').trim();
+
+            $$('input, textarea', form).forEach(f => f.classList.remove('invalid'));
+            let ok = true;
+            ['name', 'email', 'subject', 'message'].forEach(n => {
+                if (!(data.get(n) || '').trim()) { form.elements[n].classList.add('invalid'); ok = false; }
+            });
+            if (!ok) { status.textContent = t.missing; return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                form.elements.email.classList.add('invalid');
+                status.textContent = t.badEmail;
+                return;
+            }
+
+            const body = message + '\n\n--\n' + name + '\n' + email + (phone ? '\n' + phone : '');
+            const href = 'mailto:tcheumanisinakjusto@gmail.com'
+                + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+            status.textContent = t.opening;
+            window.location.href = href;
+        });
+    }
+
+    /* ---------------------------------------------------------
+       PDF export (native browser print dialog)
+       --------------------------------------------------------- */
+    window.downloadPortfolioAsPDF = function () {
+        $$('.reveal').forEach(el => el.classList.add('visible'));
+        $$('.counter').forEach(c => { c.textContent = (parseInt(c.dataset.target, 10) || 0).toLocaleString('fr-FR') + (c.dataset.suffix || ''); });
+        window.print();
+    };
+
+    /* ---------------------------------------------------------
+       Init
+       --------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+        const year = $('#year');
+        if (year) year.textContent = new Date().getFullYear();
+
+        initTheme();
+        initLanguage();
+        initHeader();
+        initReveal();
+        initFilters();
+        initForm();
+    });
+})();

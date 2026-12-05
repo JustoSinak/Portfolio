@@ -1,356 +1,567 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Justo Sinak</title>
+    <title>Tcheumani Sinak Justo | Full-Stack Developer</title>
+    <meta name="description" content="Portfolio of Tcheumani Sinak Justo, full-stack developer in Douala, Cameroon. Laravel, React, Flutter, Mobile Money integrations and healthcare software.">
+    <meta name="theme-color" content="#0a2a66">
 
-    <!-- Title image -->
-    <link rel="shortcut icon" href="./imgs/f1.jpg">
-    <!-- Box icons -->
-    <link rel="stylesheet" href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="icon" type="image/png" href="./imgs/favicon.png">
 
-    <!-- Custom css-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link rel="stylesheet" href="MyPortfolio.css">
-
-    <!-- Optional: HTML2PDF library for advanced PDF generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <header class="header">
-     
-        <div class="header-actions">
-            <button class="pdf-download-btn pdf-hide" onclick="downloadPortfolioAsPDF()" title="Download Portfolio as PDF">
-                <i class="bx bx-download"></i>
-                <span>Download PDF</span>
-            </button>
-            <i class="bx bx-menu" id="menu-icon"></i>
-        </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
 
-        <nav class="navbar">
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <a href="#home" class="logo" aria-label="Home">
+            <span class="logo-mark">TS</span>
+            <span class="logo-text">Justo<span>.dev</span></span>
+        </a>
+
+        <nav class="navbar" id="navbar" aria-label="Main navigation">
             <a href="#home" class="active" data-en="Home" data-fr="Accueil">Home</a>
             <a href="#about" data-en="About" data-fr="À propos">About</a>
             <a href="#skills" data-en="Skills" data-fr="Compétences">Skills</a>
             <a href="#projects" data-en="Projects" data-fr="Projets">Projects</a>
             <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
-            <div class="language-toggle">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <span class="lang-separator">|</span>
-                <button class="lang-btn" data-lang="fr">FR</button>
-            </div>
         </nav>
-    </header>
-    <!-- Home section design-->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3 data-en="Hello, I'm" data-fr="Bonjour, je suis">Hello, I'm</h3>
-            <h1>Tcheumani Sinak Justo</h1>
-            <h3>Web & Mobile <span data-en="Developer" data-fr="Développeur">Developer</span></h3>
-            <p data-en="I'm a passionate web and mobile developer skilled in React, Node.js, Laravel, Flutter, and Django. I enjoy building responsive, user-friendly applications that solve real-world problems. With experience in both frontend and backend development, I create full-stack solutions using modern technologies and best practices."
-               data-fr="Je suis un développeur web et mobile passionné, compétent en React, Node.js, Laravel, Flutter et Django. J'aime créer des applications réactives et conviviales qui résolvent des problèmes du monde réel. Avec une expérience en développement frontend et backend, je crée des solutions full-stack en utilisant des technologies modernes et les meilleures pratiques.">I'm a passionate web and mobile developer skilled in React, Node.js, Laravel, Flutter, and Django.
-               I enjoy building responsive, user-friendly applications that solve real-world problems.
-               With experience in both frontend and backend development, I create full-stack solutions
-               using modern technologies and best practices.</p>
-                <div class="social-media">
-                    <a href="https://github.com/tcheumani-sinak-justo" target="_blank"><i class="bx bxl-github"></i></a>
-                    <a href="https://linkedin.com/in/tcheumani-sinak-justo" target="_blank"><i class="bx bxl-linkedin"></i></a>
-                    <a href="mailto:tcheumani.sinak@gmail.com"><i class="bx bx-envelope"></i></a>
-                    <a href="tel:+237677777777"><i class="bx bx-phone"></i></a>
-                </div>
-                <a href="./CV-EN-US-TCHEUMANI-SINAK-JUSTO-SOFTWARE-ENGINEERING-17321308562024-12-08(1).pdf" class="btn" download="Tcheumani_Sinak_Justo_CV.pdf">Download CV</a>
+
+        <div class="header-actions">
+            <div class="language-toggle" role="group" aria-label="Language">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <button class="lang-btn" data-lang="fr" type="button">FR</button>
+            </div>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                <i class="bx bx-moon"></i>
+            </button>
+            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+                <i class="bx bx-menu"></i>
+            </button>
         </div>
-        <div class="home-img">
-            <img src="./imgs/f1.jpg" width="350px" alt="">
+    </header>
+
+    <main>
+    <!-- ============ HOME ============ -->
+    <section class="home" id="home">
+        <div class="hero-bg" aria-hidden="true">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="grid-overlay"></span>
+        </div>
+
+        <div class="container hero-grid">
+            <div class="home-content">
+                <span class="eyebrow reveal">
+                    <i class="bx bxs-circle pulse"></i>
+                    <span data-en="Available for new projects" data-fr="Disponible pour de nouveaux projets">Available for new projects</span>
+                </span>
+                <h3 class="reveal" data-en="Hello, I'm" data-fr="Bonjour, je suis">Hello, I'm</h3>
+                <h1 class="reveal">Tcheumani <span class="grad">Sinak Justo</span></h1>
+                <h2 class="typed-line reveal">
+                    <span id="typed"></span><span class="cursor">|</span>
+                </h2>
+                <p class="reveal"
+                   data-en="I build software for real-world conditions: clinic management systems, marketplaces and identity platforms with FCFA billing, Mobile Money payments, bilingual French/English interfaces and a mobile-first approach. Based in Douala, Cameroon."
+                   data-fr="Je conçois des logiciels pour les réalités du terrain : gestion de cliniques, places de marché et plateformes d'identité avec facturation en FCFA, paiements Mobile Money, interfaces bilingues français/anglais et approche mobile-first. Basé à Douala, au Cameroun.">
+                    I build software for real-world conditions: clinic management systems, marketplaces and identity platforms with FCFA billing, Mobile Money payments, bilingual French/English interfaces and a mobile-first approach. Based in Douala, Cameroon.</p>
+
+                <div class="hero-cta reveal">
+                    <a href="#projects" class="btn btn-primary">
+                        <span data-en="View my work" data-fr="Voir mes projets">View my work</span>
+                        <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                    <a href="./CV-EN-US-TCHEUMANI-SINAK-JUSTO-SOFTWARE-ENGINEERING-17321308562024-12-08(1).pdf" class="btn btn-ghost" download="Tcheumani_Sinak_Justo_CV.pdf">
+                        <i class="bx bx-download"></i>
+                        <span data-en="Download CV" data-fr="Télécharger le CV">Download CV</span>
+                    </a>
+                </div>
+
+                <div class="social-media reveal">
+                    <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                    <a href="https://linkedin.com/in/JustoSinak" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="mailto:tcheumanisinakjusto@gmail.com" aria-label="Email"><i class="bx bx-envelope"></i></a>
+                    <a href="tel:+237680312765" aria-label="Phone"><i class="bx bx-phone"></i></a>
+                </div>
+            </div>
+
+            <div class="home-img reveal">
+                <div class="portrait-frame">
+                    <img src="./imgs/portrait.jpg" alt="Tcheumani Sinak Justo" width="400" height="500">
+                </div>
+                <div class="float-chip chip-1"><i class="bx bxl-php"></i> Laravel</div>
+                <div class="float-chip chip-2"><i class="bx bx-mobile-alt"></i> Mobile Money</div>
+                <div class="float-chip chip-3"><i class="bx bx-shield-quarter"></i> Healthcare</div>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="bx bx-chevron-down"></i></a>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat reveal">
+                <strong class="counter" data-target="9" data-suffix="">0</strong>
+                <span data-en="Projects built" data-fr="Projets réalisés">Projects built</span>
+            </div>
+            <div class="stat reveal">
+                <strong class="counter" data-target="11500" data-suffix="+">0</strong>
+                <span data-en="Patient records managed" data-fr="Dossiers patients gérés">Patient records managed</span>
+            </div>
+            <div class="stat reveal">
+                <strong class="counter" data-target="24" data-suffix="">0</strong>
+                <span data-en="Operative report templates" data-fr="Modèles de comptes rendus opératoires">Operative report templates</span>
+            </div>
+            <div class="stat reveal">
+                <strong class="counter" data-target="2" data-suffix="">0</strong>
+                <span data-en="Working languages (FR / EN)" data-fr="Langues de travail (FR / EN)">Working languages (FR / EN)</span>
+            </div>
         </div>
     </section>
 
-    <!-- About section design -->
-     <section class="about" id="about">
-        <div class="about-img">
-           <img src="./imgs/girl.jpg" alt=""> 
-        </div>
-        <div class="about-content">
-            <h2 class="heading" data-en="About Me" data-fr="À propos de moi">About <span>Me</span></h2>
-            <h3 data-en="Web & Mobile Developer" data-fr="Développeur Web & Mobile">Web & Mobile Developer</h3>
-            <p data-en="I'm a passionate web and mobile developer skilled in React, Node.js, Laravel, Flutter, and Django. I enjoy building responsive, user-friendly applications that solve real-world problems."
-               data-fr="Je suis un développeur web et mobile passionné, compétent en React, Node.js, Laravel, Flutter et Django. J'aime créer des applications réactives et conviviales qui résolvent des problèmes du monde réel.">I'm a passionate web and mobile developer skilled in React, Node.js, Laravel, Flutter, and Django.
-               I enjoy building responsive, user-friendly applications that solve real-world problems.</p>
-
-            <p data-en="With a HND diploma and undergoing a Bachelor degree in Software Engineering and hands-on experience in full-stack development, I specialize in creating modern web applications, mobile apps, and blockchain solutions. My tech stack includes JavaScript, PHP, Dart, and various frameworks that enable me to deliver comprehensive digital solutions."
-               data-fr="Avec un diplôme HND et en cours d'obtention d'un Bachelor en Génie Logiciel et une expérience pratique en développement full-stack, je me spécialise dans la création d'applications web modernes, d'applications mobiles et de solutions blockchain. Ma pile technologique comprend JavaScript, PHP, Dart et divers frameworks qui me permettent de fournir des solutions numériques complètes.">With a HND diploma and undergoing a Bachelor degree in Software Engineering and hands-on experience in full-stack development,
-               I specialize in creating modern web applications, mobile apps, and blockchain solutions.
-               My tech stack includes JavaScript, PHP, Dart, and various frameworks that enable me to
-               deliver comprehensive digital solutions.</p>
-
-            <p data-en="I'm always excited to take on new challenges and contribute to innovative projects that make a positive impact in people's lives."
-               data-fr="Je suis toujours enthousiaste à l'idée de relever de nouveaux défis et de contribuer à des projets innovants qui ont un impact positif sur la vie des gens.">I'm always excited to take on new challenges and contribute to innovative projects that
-               make a positive impact in people's lives.</p>
-        </div>
-     </section>
-
-     <!-- Technical Skills section design -->
-     <section class="skills" id="skills">
-        <h2 class="heading" data-en="Technical Skills" data-fr="Compétences Techniques">Technical <span>Skills</span></h2>
-        <div class="skills-container">
-            <div class="skills-category">
-                <h3 data-en="Languages" data-fr="Langages">Languages</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">PHP</span>
-                    <span class="skill-tag">Dart</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Solidity</span>
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-img reveal">
+                <img src="./imgs/avatar.jpg" alt="Illustrated portrait of Justo" loading="lazy">
+                <div class="about-badge">
+                    <i class="bx bx-map"></i> Douala, Cameroon
                 </div>
             </div>
 
-            <div class="skills-category">
-                <h3 data-en="Frameworks" data-fr="Frameworks">Frameworks</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">Laravel</span>
-                    <span class="skill-tag">Flutter</span>
-                    <span class="skill-tag">Django</span>
-                    <span class="skill-tag">React Native</span>
-                    <span class="skill-tag">Express.js</span>
-                </div>
-            </div>
+            <div class="about-content">
+                <h2 class="heading reveal" data-en="About <span>Me</span>" data-fr="À propos <span>de moi</span>">About <span>Me</span></h2>
+                <h3 class="reveal" data-en="Full-stack developer building for local realities" data-fr="Développeur full-stack qui construit pour les réalités locales">Full-stack developer building for local realities</h3>
 
-            <div class="skills-category">
-                <h3 data-en="Tools" data-fr="Outils">Tools</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">Firebase</span>
-                    <span class="skill-tag">Figma</span>
-                    <span class="skill-tag">Web3</span>
-                    <span class="skill-tag">IPFS</span>
-                </div>
-            </div>
+                <p class="reveal"
+                   data-en="I'm a Laravel-focused full-stack developer who also works with React, Node.js, Flutter and Django. My work starts from the user's actual workflow, whether that is a surgeon's operating-room checklist or a trader paying with Orange Money or MTN MoMo."
+                   data-fr="Je suis un développeur full-stack centré sur Laravel, qui travaille aussi avec React, Node.js, Flutter et Django. Mon travail part du vrai quotidien de l'utilisateur, qu'il s'agisse de la checklist du bloc opératoire d'un chirurgien ou d'un commerçant qui paie avec Orange Money ou MTN MoMo.">
+                    I'm a Laravel-focused full-stack developer who also works with React, Node.js, Flutter and Django. My work starts from the user's actual workflow, whether that is a surgeon's operating-room checklist or a trader paying with Orange Money or MTN MoMo.</p>
 
-            <div class="skills-category">
-                <h3 data-en="Databases" data-fr="Bases de données">Databases</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">SQLite</span>
-                    <span class="skill-tag">PostgreSQL</span>
-                </div>
-            </div>
+                <p class="reveal"
+                   data-en="My main project is CMCUAPP, a clinic management system used at a Cameroonian urology center. I'm now leading its rebuild as MedCare: an installable, offline-first SaaS with FastAPI, PostgreSQL and Tauri. I also study CS and AI fundamentals on the side."
+                   data-fr="Mon projet principal est CMCUAPP, un système de gestion de clinique utilisé dans un centre d'urologie camerounais. J'en pilote aujourd'hui la refonte sous le nom MedCare : un SaaS installable et hors-ligne avec FastAPI, PostgreSQL et Tauri. J'étudie aussi les fondamentaux de l'informatique et de l'IA en parallèle.">
+                    My main project is CMCUAPP, a clinic management system used at a Cameroonian urology center. I'm now leading its rebuild as MedCare: an installable, offline-first SaaS with FastAPI, PostgreSQL and Tauri. I also study CS and AI fundamentals on the side.</p>
 
-            <div class="skills-category">
-                <h3 data-en="Other" data-fr="Autres">Other</h3>
-                <div class="skills-list">
-                    <span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">Agile</span>
-                    <span class="skill-tag">CI/CD</span>
-                    <span class="skill-tag">Blockchain</span>
-                    <span class="skill-tag">Ethereum</span>
-                </div>
-            </div>
-        </div>
-     </section>
+                <ul class="about-points reveal">
+                    <li><i class="bx bx-check-circle"></i><span data-en="FCFA billing, CNPS categories and Mobile Money flows" data-fr="Facturation en FCFA, catégories CNPS et flux Mobile Money">FCFA billing, CNPS categories and Mobile Money flows</span></li>
+                    <li><i class="bx bx-check-circle"></i><span data-en="Bilingual French/English interfaces and PDF documents" data-fr="Interfaces et documents PDF bilingues français/anglais">Bilingual French/English interfaces and PDF documents</span></li>
+                    <li><i class="bx bx-check-circle"></i><span data-en="Offline-first thinking for unreliable connectivity" data-fr="Conception hors-ligne pour les connexions instables">Offline-first thinking for unreliable connectivity</span></li>
+                    <li><i class="bx bx-check-circle"></i><span data-en="Role-based access, audit-friendly data models" data-fr="Accès par rôles, modèles de données traçables">Role-based access, audit-friendly data models</span></li>
+                </ul>
 
-     <!-- Projects section design -->
-     <section class="portfolio" id="projects">
-        <h2 class="heading" data-en="My Projects" data-fr="Mes Projets">My <span>Projects</span></h2>
-        <div class="portfolio-container">
-            <div class="portfolio-box">
-                <img src="./imgs/Screenshot_1.png" alt="CamDID - Blockchain SSI System">
-                <div class="portfolio-layer">
-                    <h4>📱 CamDID - Blockchain SSI System</h4>
-                    <p>A self-sovereign identity (SSI) system built with MERN stack, Web3, and Ethereum. Users can receive and manage verifiable credentials securely on the blockchain.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Express.js</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Web3</span>
-                        <span class="tech-tag">Ethereum</span>
-                        <span class="tech-tag">Solidity</span>
+                <div class="timeline reveal">
+                    <div class="timeline-item">
+                        <i class="bx bx-code-alt"></i>
+                        <div>
+                            <h4 data-en="Software Engineering, Bachelor" data-fr="Génie Logiciel, Licence">Software Engineering, Bachelor</h4>
+                            <p data-en="In progress" data-fr="En cours">In progress</p>
+                        </div>
                     </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class='bx bxl-github'></i> GitHub</a>
-                        <a href="#" class="project-link"><i class='bx bx-link-external'></i> Live Demo</a>
+                    <div class="timeline-item">
+                        <i class="bx bx-book-reader"></i>
+                        <div>
+                            <h4 data-en="Higher National Diploma (HND)" data-fr="Diplôme HND">Higher National Diploma (HND)</h4>
+                            <p data-en="Software Engineering" data-fr="Génie Logiciel">Software Engineering</p>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="portfolio-box">
-                <img src="./imgs/Screenshot_2.png" alt="QR-Code Attendance System">
-                <div class="portfolio-layer">
-                    <h4>📊 QR-Code Attendance Management</h4>
-                    <p>A comprehensive attendance management system using QR codes for quick check-ins. Built with Laravel for robust backend functionality and real-time reporting.</p>
+    <!-- ============ SKILLS ============ -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="heading reveal" data-en="Technical <span>Skills</span>" data-fr="Compétences <span>Techniques</span>">Technical <span>Skills</span></h2>
+            <p class="section-sub reveal" data-en="The tools I use to ship, from database to device." data-fr="Les outils que j'utilise pour livrer, de la base de données à l'appareil.">The tools I use to ship, from database to device.</p>
+
+            <div class="skills-container">
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-code-curly"></i><h3 data-en="Languages" data-fr="Langages">Languages</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag strong">PHP</span>
+                        <span class="skill-tag strong">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Dart</span>
+                        <span class="skill-tag">Solidity</span>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-layer"></i><h3>Frameworks</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag strong">Laravel</span>
+                        <span class="skill-tag strong">React</span>
+                        <span class="skill-tag">Vue 3</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-data"></i><h3 data-en="Databases" data-fr="Bases de données">Databases</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag strong">MySQL</span>
+                        <span class="skill-tag strong">PostgreSQL</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Redis</span>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-wrench"></i><h3 data-en="Tools & Platforms" data-fr="Outils & Plateformes">Tools &amp; Platforms</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Tauri</span>
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Algolia</span>
+                        <span class="skill-tag">Apache</span>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-cog"></i><h3 data-en="Practices" data-fr="Pratiques">Practices</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">PWA</span>
+                        <span class="skill-tag">Multi-tenant / RLS</span>
+                        <span class="skill-tag">Offline-first</span>
+                        <span class="skill-tag">i18n (FR/EN)</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Agile</span>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal">
+                    <div class="cat-head"><i class="bx bx-wallet"></i><h3 data-en="Payments & Web3" data-fr="Paiements & Web3">Payments &amp; Web3</h3></div>
+                    <div class="skills-list">
+                        <span class="skill-tag strong">Orange Money</span>
+                        <span class="skill-tag strong">MTN MoMo</span>
+                        <span class="skill-tag">Escrow flows</span>
+                        <span class="skill-tag">Web3</span>
+                        <span class="skill-tag">Ethereum</span>
+                        <span class="skill-tag">IPFS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="portfolio" id="projects">
+        <div class="container">
+            <h2 class="heading reveal" data-en="My <span>Projects</span>" data-fr="Mes <span>Projets</span>">My <span>Projects</span></h2>
+            <p class="section-sub reveal" data-en="From a clinic running in production to side projects built for the local market." data-fr="D'une clinique en production à des projets personnels pensés pour le marché local.">From a clinic running in production to side projects built for the local market.</p>
+
+            <!-- Featured: CMCUAPP -->
+            <article class="featured-project reveal">
+                <div class="featured-img">
+                    <img src="./imgs/cmcuapp-dashboard.webp" alt="CMCUAPP dashboard" loading="lazy">
+                </div>
+                <div class="featured-content">
+                    <span class="featured-badge" data-en="Featured · In production" data-fr="À la une · En production">Featured · In production</span>
+                    <h3>CMCUAPP</h3>
+                    <p class="featured-sub" data-en="Clinic management system for the Centre Médico-Chirurgical d'Urologie (CMCU)" data-fr="Système de gestion de clinique pour le Centre Médico-Chirurgical d'Urologie (CMCU)">Clinic management system for the Centre Médico-Chirurgical d'Urologie (CMCU)</p>
+                    <p data-en="A full clinic platform designed around the center's real workflows with its medical staff: patient records, consultations, surgery, pharmacy, laboratory and billing in one role-based system, from admission to discharge."
+                       data-fr="Une plateforme complète conçue autour des vrais processus du centre avec son personnel médical : dossiers patients, consultations, chirurgie, pharmacie, laboratoire et facturation dans un seul système à rôles, de l'admission à la sortie.">
+                        A full clinic platform designed around the center's real workflows with its medical staff: patient records, consultations, surgery, pharmacy, laboratory and billing in one role-based system, from admission to discharge.</p>
+                    <ul class="featured-list">
+                        <li data-en="Clinical records: consultations, pre-anesthesia and surgeon admission forms, consent, prescriptions, discharge letters."
+                            data-fr="Dossiers cliniques : consultations, fiches d'admission chirurgien et anesthésiste, consentements, ordonnances, lettres de sortie.">Clinical records: consultations, pre-anesthesia and surgeon admission forms, consent, prescriptions, discharge letters.</li>
+                        <li data-en="Surgical workflow: operating-room checklist and a catalogue of 24 operative report templates per procedure."
+                            data-fr="Parcours chirurgical : checklist du bloc et catalogue de 24 modèles de comptes rendus opératoires par acte.">Surgical workflow: operating-room checklist and a catalogue of 24 operative report templates per procedure.</li>
+                        <li data-en="Billing in FCFA: invoices, quotes, instalment plans, pharmacy and lab reports, PDF export with bilingual letterheads."
+                            data-fr="Facturation en FCFA : factures, devis, paiements échelonnés, bilans pharmacie et laboratoire, export PDF avec en-têtes bilingues.">Billing in FCFA: invoices, quotes, instalment plans, pharmacy and lab reports, PDF export with bilingual letterheads.</li>
+                        <li data-en="Pharmacy and stock with low-stock alerts, rooms, appointments, Google Calendar sync and a dynamic laboratory tariff module."
+                            data-fr="Pharmacie et stock avec alertes de stock faible, chambres, rendez-vous, synchronisation Google Calendar et module de tarifs de laboratoire dynamique.">Pharmacy and stock with low-stock alerts, rooms, appointments, Google Calendar sync and a dynamic laboratory tariff module.</li>
+                        <li data-en="Role-based access for admins, doctors, anesthetists, pharmacists and lab technicians; French/English interface."
+                            data-fr="Accès par rôles pour administrateurs, médecins, anesthésistes, pharmaciens et laborantins ; interface français/anglais.">Role-based access for admins, doctors, anesthetists, pharmacists and lab technicians; French/English interface.</li>
+                    </ul>
                     <div class="tech-stack">
                         <span class="tech-tag">Laravel</span>
-                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">PHP 8.2</span>
                         <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Bootstrap</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class='bx bxl-github'></i> GitHub</a>
-                        <a href="#" class="project-link"><i class='bx bx-link-external'></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="./imgs/Screenshot_3.png" alt="LinguaLearn - Language Learning App">
-                <div class="portfolio-layer">
-                    <h4>🌍 LinguaLearn - Language Learning App</h4>
-                    <p>An interactive language learning platform with gamified lessons, progress tracking, and community features. Built with MERN stack for seamless user experience.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Express.js</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Socket.io</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class='bx bxl-github'></i> GitHub</a>
-                        <a href="#" class="project-link"><i class='bx bx-link-external'></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="./imgs/Screenshot_4.png" alt="App Management Mobile App">
-                <div class="portfolio-layer">
-                    <h4>📱 App Management Mobile App</h4>
-                    <p>A cross-platform mobile application for managing and monitoring various applications. Built with React Native for optimal performance on both iOS and Android.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">React Native</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Redux</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class='bx bxl-github'></i> GitHub</a>
-                        <a href="#" class="project-link"><i class='bx bx-link-external'></i> App Store</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="./imgs/Screenshot_5.png" alt="Travel Agency Mail Management">
-                <div class="portfolio-layer">
-                    <h4>✈️ Travel Agency Mail Management</h4>
-                    <p>A comprehensive email management system for travel agencies with automated booking confirmations, customer communications, and reporting features.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Celery</span>
                         <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Bootstrap</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                        <span class="tech-tag">Algolia</span>
+                        <span class="tech-tag">Google Calendar API</span>
                     </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class='bx bxl-github'></i> GitHub</a>
-                        <a href="#" class="project-link"><i class='bx bx-link-external'></i> Live Demo</a>
-                    </div>
+                    <p class="featured-note"><i class="bx bx-lock-alt"></i>
+                        <span data-en="Private clinical system: source code and live access are not public. Demo available on request." data-fr="Système clinique privé : code source et accès en direct non publics. Démonstration sur demande.">Private clinical system: source code and live access are not public. Demo available on request.</span></p>
                 </div>
+            </article>
+
+            <!-- Filters -->
+            <div class="filters reveal" role="tablist" aria-label="Project filters">
+                <button class="filter-btn active" data-filter="all" type="button" data-en="All" data-fr="Tous">All</button>
+                <button class="filter-btn" data-filter="health" type="button" data-en="Healthcare" data-fr="Santé">Healthcare</button>
+                <button class="filter-btn" data-filter="web" type="button">Web</button>
+                <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
+                <button class="filter-btn" data-filter="web3" type="button">Web3</button>
+            </div>
+
+            <div class="portfolio-container" id="projectGrid">
+
+                <!-- MedCare -->
+                <article class="project-card reveal" data-cat="health web">
+                    <div class="card-visual visual-medcare">
+                        <i class="bx bx-plus-medical"></i>
+                        <span class="status-pill"><i class="bx bx-loader-circle"></i><span data-en="In progress" data-fr="En cours">In progress</span></span>
+                    </div>
+                    <div class="card-body">
+                        <h4>MedCare</h4>
+                        <p data-en="The rebuild of CMCUAPP as a multi-tenant SaaS plus an installable offline-first desktop app for hospital servers. The local database backs up to the cloud and updates are announced and downloaded from within the app."
+                           data-fr="La refonte de CMCUAPP en SaaS multi-tenant et en application de bureau installable, hors-ligne, pour les serveurs d'hôpital. La base locale est sauvegardée dans le cloud et les mises à jour sont signalées et téléchargées depuis l'application.">
+                            The rebuild of CMCUAPP as a multi-tenant SaaS plus an installable offline-first desktop app for hospital servers. The local database backs up to the cloud and updates are announced and downloaded from within the app.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Vue 3</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Tauri 2</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NexTrade -->
+                <article class="project-card reveal" data-cat="web">
+                    <div class="card-visual visual-nextrade">
+                        <i class="bx bx-store-alt"></i>
+                        <span class="status-pill"><i class="bx bx-mobile-alt"></i>PWA</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>NexTrade</h4>
+                        <p data-en="A Cameroonian digital marketplace PWA with three roles (Admin, Commercial, Client), Mobile Money payments and a full brand identity."
+                           data-fr="Une place de marché numérique camerounaise en PWA avec trois rôles (Admin, Commercial, Client), paiements Mobile Money et une identité de marque complète.">
+                            A Cameroonian digital marketplace PWA with three roles (Admin, Commercial, Client), Mobile Money payments and a full brand identity.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Laravel 12</span>
+                            <span class="tech-tag">Tailwind v4</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Redis</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FindMyID -->
+                <article class="project-card reveal" data-cat="web">
+                    <div class="card-visual visual-findmyid">
+                        <i class="bx bx-id-card"></i>
+                        <span class="status-pill"><i class="bx bx-mobile-alt"></i>PWA</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>FindMyID</h4>
+                        <p data-en="A platform to recover lost identity documents: four user roles, KYC verification, Mobile Money escrow and in-app messaging between finders and owners."
+                           data-fr="Une plateforme de récupération de pièces d'identité perdues : quatre rôles, vérification KYC, séquestre Mobile Money et messagerie intégrée entre trouveurs et propriétaires.">
+                            A platform to recover lost identity documents: four user roles, KYC verification, Mobile Money escrow and in-app messaging between finders and owners.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Laravel 11</span>
+                            <span class="tech-tag">KYC</span>
+                            <span class="tech-tag">Mobile Money</span>
+                            <span class="tech-tag">PWA</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CamDID -->
+                <article class="project-card reveal" data-cat="web web3">
+                    <div class="card-visual"><img src="./imgs/Screenshot_1.webp" alt="CamDID home page" loading="lazy"></div>
+                    <div class="card-body">
+                        <h4>CamDID</h4>
+                        <p data-en="A self-sovereign identity (SSI) system on Ethereum. Users receive and manage verifiable credentials that they fully control."
+                           data-fr="Un système d'identité auto-souveraine (SSI) sur Ethereum. Les utilisateurs reçoivent et gèrent des attestations vérifiables qu'ils contrôlent entièrement.">
+                            A self-sovereign identity (SSI) system on Ethereum. Users receive and manage verifiable credentials that they fully control.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Web3</span>
+                            <span class="tech-tag">Solidity</span>
+                        </div>
+                        <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" class="project-link"><i class="bx bxl-github"></i> GitHub</a>
+                    </div>
+                </article>
+
+                <!-- QR Attendance -->
+                <article class="project-card reveal" data-cat="web">
+                    <div class="card-visual"><img src="./imgs/Screenshot_2.webp" alt="QR Attendance home page" loading="lazy"></div>
+                    <div class="card-body">
+                        <h4>QR Attendance</h4>
+                        <p data-en="Employee attendance management with QR-code check-ins, messaging, an employee directory and an admin area with reporting."
+                           data-fr="Gestion des présences des employés par QR code, avec messagerie, annuaire du personnel et espace administrateur avec rapports.">
+                            Employee attendance management with QR-code check-ins, messaging, an employee directory and an admin area with reporting.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Laravel</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                        <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" class="project-link"><i class="bx bxl-github"></i> GitHub</a>
+                    </div>
+                </article>
+
+                <!-- LinguaLearn -->
+                <article class="project-card reveal" data-cat="web">
+                    <div class="card-visual"><img src="./imgs/Screenshot_3.webp" alt="LinguaLearn home page" loading="lazy"></div>
+                    <div class="card-body">
+                        <h4>LinguaLearn</h4>
+                        <p data-en="An interactive language-learning platform with AI-assisted practice, progress tracking, a light/dark theme and a pricing flow."
+                           data-fr="Une plateforme interactive d'apprentissage des langues avec pratique assistée par IA, suivi de progression, thème clair/sombre et parcours tarifaire.">
+                            An interactive language-learning platform with AI-assisted practice, progress tracking, a light/dark theme and a pricing flow.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Socket.io</span>
+                        </div>
+                        <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" class="project-link"><i class="bx bxl-github"></i> GitHub</a>
+                    </div>
+                </article>
+
+                <!-- House Builder -->
+                <article class="project-card reveal" data-cat="mobile">
+                    <div class="card-visual visual-phone"><img src="./imgs/Screenshot_4.webp" alt="House Builder mobile login screen" loading="lazy"></div>
+                    <div class="card-body">
+                        <h4>House Builder</h4>
+                        <p data-en="A cross-platform mobile app for a construction company, with account sign-up and secure login."
+                           data-fr="Une application mobile multiplateforme pour une entreprise de construction, avec inscription et connexion sécurisée.">
+                            A cross-platform mobile app for a construction company, with account sign-up and secure login.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Firebase</span>
+                        </div>
+                        <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" class="project-link"><i class="bx bxl-github"></i> GitHub</a>
+                    </div>
+                </article>
+
+                <!-- Travel Mail Manager -->
+                <article class="project-card reveal" data-cat="web">
+                    <div class="card-visual"><img src="./imgs/Screenshot_5.webp" alt="Travel Mail Manager dashboard" loading="lazy"></div>
+                    <div class="card-body">
+                        <h4>Travel Mail Manager</h4>
+                        <p data-en="An email management dashboard for travel agencies: inbox, priorities, categories, recommendations, notes and analytics, exposed through REST and GraphQL."
+                           data-fr="Un tableau de bord de gestion d'e-mails pour agences de voyage : boîte de réception, priorités, catégories, recommandations, notes et analyses, exposé via REST et GraphQL.">
+                            An email management dashboard for travel agencies: inbox, priorities, categories, recommendations, notes and analytics, exposed through REST and GraphQL.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">GraphQL</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Celery</span>
+                            <span class="tech-tag">Redis</span>
+                        </div>
+                        <a href="https://github.com/JustoSinak" target="_blank" rel="noopener" class="project-link"><i class="bx bxl-github"></i> GitHub</a>
+                    </div>
+                </article>
             </div>
         </div>
-     </section>
-     <!-- contact section design -->
-
-     <section class="contact" id="contact">
-        <h2 class="heading" data-en="Contact Information" data-fr="Informations de Contact">Contact <span>Information</span></h2>
-
-        <div class="contact-info">
-            <div class="contact-details">
-                <div class="contact-item">
-                    <i class='bx bx-envelope'></i>
-                    <div class="contact-text">
-                        <h4 data-en="Email" data-fr="Email">Email</h4>
-                        <p><a href="mailto:tcheumanisinakjusto@gmail.com">tcheumanisinakjusto@gmail.com</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class='bx bxl-github'></i>
-                    <div class="contact-text">
-                        <h4>GitHub</h4>
-                        <p><a href="https://github.com/JustoSinak" target="_blank">github.com/JustoSinak</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class='bx bxl-linkedin'></i>
-                    <div class="contact-text">
-                        <h4>LinkedIn</h4>
-                        <p><a href="https://linkedin.com/in/JustoSinak" target="_blank">linkedin.com/in/justo-sinak</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class='bx bx-phone'></i>
-                    <div class="contact-text">
-                        <h4 data-en="Phone" data-fr="Téléphone">Phone</h4>
-                        <p><a href="tel:+237680312765">+237 680312765</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class='bx bx-map'></i>
-                    <div class="contact-text">
-                        <h4 data-en="Location" data-fr="Localisation">Location</h4>
-                        <p>Douala, Cameroon</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class='bx bx-download'></i>
-                    <div class="contact-text">
-                        <h4 data-en="Downloads" data-fr="Téléchargements">Downloads</h4>
-                        <p>
-                            <a href="./CV-EN-US-TCHEUMANI-SINAK-JUSTO-SOFTWARE-ENGINEERING-17321308562024-12-08(1).pdf" download="Sinak_Justo_CV.pdf" data-en="Download CV" data-fr="Télécharger CV">Download CV</a> |
-                            <a href="#" onclick="downloadPortfolioAsPDF(); return false;" class="pdf-hide" data-en="Download Portfolio PDF" data-fr="Télécharger Portfolio PDF">Download Portfolio PDF</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pdf-download-section pdf-hide">
-                <button class="pdf-download-main-btn" onclick="downloadPortfolioAsPDF()">
-                    <i class="bx bx-download"></i>
-                    <span>Download Complete Portfolio as PDF</span>
-                </button>
-                <p class="pdf-note">Get a PDF version of this portfolio for offline viewing or printing</p>
-                <div class="pdf-instructions">
-                    <h4>PDF Download Instructions:</h4>
-                    <ul>
-                        <li>Click the download button above to generate a PDF</li>
-                        <li>The PDF will include all sections: About, Skills, Projects, and Contact info</li>
-                        <li>Perfect for job applications and offline viewing</li>
-                        <li>If automatic download fails, use your browser's Print → Save as PDF option</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <form action="#" class="contact-form">
-            <h3>Send me a message</h3>
-            <div class="input-box">
-                <input type="text" placeholder="Full Name" required>
-                <input type="email" placeholder="Email Address" required>
-            </div>
-            <div class="input-box">
-                <input type="tel" placeholder="Phone Number">
-                <input type="text" placeholder="Subject" required>
-            </div>
-            <textarea name="message" id="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
     </section>
 
-    <!-- Footer design-->
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="heading reveal" data-en="Let's <span>work together</span>" data-fr="Travaillons <span>ensemble</span>">Let's <span>work together</span></h2>
+            <p class="section-sub reveal" data-en="Have a project in mind, a clinic to digitize or a product for the local market? Send me a message." data-fr="Un projet en tête, une clinique à digitaliser ou un produit pour le marché local ? Écrivez-moi.">Have a project in mind, a clinic to digitize or a product for the local market? Send me a message.</p>
+
+            <div class="contact-info">
+                <div class="contact-details">
+                    <div class="contact-item reveal">
+                        <i class="bx bx-envelope"></i>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:tcheumanisinakjusto@gmail.com">tcheumanisinakjusto@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class="bx bx-phone"></i>
+                        <div class="contact-text">
+                            <h4 data-en="Phone / WhatsApp" data-fr="Téléphone / WhatsApp">Phone / WhatsApp</h4>
+                            <p><a href="tel:+237680312765">+237 680 312 765</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class="bx bxl-github"></i>
+                        <div class="contact-text">
+                            <h4>GitHub</h4>
+                            <p><a href="https://github.com/JustoSinak" target="_blank" rel="noopener">github.com/JustoSinak</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class="bx bxl-linkedin"></i>
+                        <div class="contact-text">
+                            <h4>LinkedIn</h4>
+                            <p><a href="https://linkedin.com/in/JustoSinak" target="_blank" rel="noopener">linkedin.com/in/JustoSinak</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class="bx bx-map"></i>
+                        <div class="contact-text">
+                            <h4 data-en="Location" data-fr="Localisation">Location</h4>
+                            <p>Douala, Cameroon</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-actions reveal">
+                        <a href="./CV-EN-US-TCHEUMANI-SINAK-JUSTO-SOFTWARE-ENGINEERING-17321308562024-12-08(1).pdf" class="btn btn-primary" download="Tcheumani_Sinak_Justo_CV.pdf">
+                            <i class="bx bx-download"></i>
+                            <span data-en="Download CV" data-fr="Télécharger le CV">Download CV</span>
+                        </a>
+                        <button class="btn btn-outline pdf-hide" type="button" onclick="downloadPortfolioAsPDF()">
+                            <i class="bx bx-printer"></i>
+                            <span data-en="Save portfolio as PDF" data-fr="Enregistrer le portfolio en PDF">Save portfolio as PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal" id="contactForm" novalidate>
+                    <h3 data-en="Send me a message" data-fr="Envoyez-moi un message">Send me a message</h3>
+                    <div class="input-box">
+                        <input type="text" name="name" placeholder="Full name" data-en-ph="Full name" data-fr-ph="Nom complet" required>
+                        <input type="email" name="email" placeholder="Email address" data-en-ph="Email address" data-fr-ph="Adresse e-mail" required>
+                    </div>
+                    <div class="input-box">
+                        <input type="tel" name="phone" placeholder="Phone (optional)" data-en-ph="Phone (optional)" data-fr-ph="Téléphone (facultatif)">
+                        <input type="text" name="subject" placeholder="Subject" data-en-ph="Subject" data-fr-ph="Objet" required>
+                    </div>
+                    <textarea name="message" rows="6" placeholder="Your message" data-en-ph="Your message" data-fr-ph="Votre message" required></textarea>
+                    <button type="submit" class="btn btn-primary">
+                        <span data-en="Send message" data-fr="Envoyer le message">Send message</span>
+                        <i class="bx bx-send"></i>
+                    </button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
     <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2024 by Tcheumani Sinak Justo | All Rights Reserved</p>
-        </div>
-        <div class="footer-iconTop">
-            <a href="#home"><i class="bx bx-up-arrow-alt"></i></a>
-        </div>
+        <p>&copy; <span id="year">2026</span> Tcheumani Sinak Justo <span data-en="| All rights reserved" data-fr="| Tous droits réservés">| All rights reserved</span></p>
+        <a href="#home" class="to-top" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
     </footer>
 
-    <!-- Custom Js -->
     <script src="MyPortfolio.js"></script>
 </body>
 </html>
